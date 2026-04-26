@@ -1,0 +1,418 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1.5rem 0;max-width:640px;margin:0 auto;font-family:var(--font-sans)}
+.prog-bar{height:3px;background:var(--color-border-tertiary);border-radius:2px;margin-bottom:2rem;overflow:hidden}
+.prog-fill{height:100%;background:#534AB7;border-radius:2px;transition:width 0.4s ease}
+.step{display:none}
+.step.active{display:block}
+.section-badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;margin-bottom:0.75rem;background:#EEEDFE;color:#3C3489}
+.step-counter{font-size:12px;color:var(--color-text-tertiary);margin-bottom:0.4rem;letter-spacing:0.03em}
+.question{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:1.5rem;line-height:1.45}
+.stars-wrap{margin-bottom:1.75rem}
+.stars-row{display:flex;gap:6px;margin-bottom:8px}
+.star-btn{background:none;border:none;cursor:pointer;font-size:36px;color:var(--color-border-secondary);transition:color 0.12s,transform 0.1s;padding:2px;line-height:1}
+.star-btn.lit{color:#EF9F27}
+.star-btn:hover{transform:scale(1.12)}
+.star-hint{font-size:13px;color:var(--color-text-tertiary);min-height:20px}
+.emoji-wrap{margin-bottom:1.75rem}
+.emoji-row{display:flex;gap:10px;flex-wrap:wrap}
+.emoji-btn{flex:1;min-width:80px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:pointer;padding:10px 8px;text-align:center;transition:all 0.15s}
+.emoji-btn:hover{border-color:#7F77DD;background:#EEEDFE}
+.emoji-btn.sel{border-color:#534AB7;background:#EEEDFE}
+.emoji-icon{font-size:22px;display:block;margin-bottom:4px}
+.emoji-lbl{font-size:11px;color:var(--color-text-secondary)}
+.emoji-btn.sel .emoji-lbl{color:#3C3489;font-weight:500}
+.textarea{width:100%;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px;font-size:15px;color:var(--color-text-primary);background:var(--color-background-primary);resize:vertical;min-height:90px;font-family:var(--font-sans);outline:none;transition:border-color 0.15s;margin-bottom:1.5rem}
+.textarea:focus{border-color:#7F77DD}
+.nav{display:flex;gap:10px;align-items:center}
+.btn-next{background:#534AB7;color:#fff;border:none;border-radius:var(--border-radius-md);padding:10px 24px;font-size:15px;font-weight:500;cursor:pointer;transition:opacity 0.15s}
+.btn-next:hover{opacity:0.88}
+.btn-next:disabled{opacity:0.3;cursor:not-allowed}
+.btn-back{background:none;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 18px;font-size:15px;color:var(--color-text-secondary);cursor:pointer;transition:border-color 0.15s}
+.btn-back:hover{border-color:var(--color-border-secondary)}
+.summary{display:none}
+.sum-section{margin-bottom:1.25rem;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.sum-sec-hdr{background:#EEEDFE;padding:10px 16px;font-size:13px;font-weight:500;color:#3C3489}
+.sum-row{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:0.5px solid var(--color-border-tertiary)}
+.sum-q{font-size:13px;color:var(--color-text-secondary);flex:1;min-width:0}
+.sum-stars{color:#EF9F27;font-size:15px;white-space:nowrap}
+.sum-a{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.sum-text-row{padding:10px 16px;border-top:0.5px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-primary);line-height:1.5}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;text-align:center}
+.metric-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.metric-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:3px}
+.send-btn{background:#534AB7;color:#fff;border:none;border-radius:var(--border-radius-md);padding:11px 24px;font-size:15px;font-weight:500;cursor:pointer;width:100%;margin-top:0.5rem;transition:opacity 0.15s}
+.send-btn:hover{opacity:0.88}
+.tip{font-size:12px;color:var(--color-text-tertiary);margin-top:6px;text-align:center}
+</style>
+
+<div class="wrap">
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Enquesta de satisfacció sobre el projecte de contes i igualtat</h2>
+<div class="prog-bar"><div class="prog-fill" id="prog"></div></div>
+
+<div class="step active" id="s0">
+  <div class="section-badge">Aprenentatge</div>
+  <div class="step-counter">Pregunta 1 de 17</div>
+  <div class="question">He participat de les dinàmiques d'igualtat de gènere</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr0">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh0">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-next" id="n0" disabled onclick="go(0,1)">Següent</button></div>
+</div>
+
+<div class="step" id="s1">
+  <div class="section-badge">Aprenentatge</div>
+  <div class="step-counter">Pregunta 2 de 17</div>
+  <div class="question">He entès què és un conte tradicional</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr1">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh1">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(1,0)">Enrere</button><button type="button" class="btn-next" id="n1" disabled onclick="go(1,2)">Següent</button></div>
+</div>
+
+<div class="step" id="s2">
+  <div class="section-badge">Aprenentatge</div>
+  <div class="step-counter">Pregunta 3 de 17</div>
+  <div class="question">Conec les parts d'un conte</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr2">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh2">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(2,1)">Enrere</button><button type="button" class="btn-next" id="n2" disabled onclick="go(2,3)">Següent</button></div>
+</div>
+
+<div class="step" id="s3">
+  <div class="section-badge">Creació</div>
+  <div class="step-counter">Pregunta 4 de 17</div>
+  <div class="question">He donat idees a l'hora de fer canvis en el conte tradicional</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr3">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh3">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(3,2)">Enrere</button><button type="button" class="btn-next" id="n3" disabled onclick="go(3,4)">Següent</button></div>
+</div>
+
+<div class="step" id="s4">
+  <div class="section-badge">Creació</div>
+  <div class="step-counter">Pregunta 5 de 17</div>
+  <div class="question">He donat idees a l'hora de refer els personatges</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr4">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh4">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(4,3)">Enrere</button><button type="button" class="btn-next" id="n4" disabled onclick="go(4,5)">Següent</button></div>
+</div>
+
+<div class="step" id="s5">
+  <div class="section-badge">Creació</div>
+  <div class="step-counter">Pregunta 6 de 17</div>
+  <div class="question">He sigut responsable de la meva part del conte i he participat de la creació de la història</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr5">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh5">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(5,4)">Enrere</button><button type="button" class="btn-next" id="n5" disabled onclick="go(5,6)">Següent</button></div>
+</div>
+
+<div class="step" id="s6">
+  <div class="section-badge">Creació</div>
+  <div class="step-counter">Pregunta 7 de 17</div>
+  <div class="question">He realitzat la meva part de creació artística</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr6">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh6">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(6,5)">Enrere</button><button type="button" class="btn-next" id="n6" disabled onclick="go(6,7)">Següent</button></div>
+</div>
+
+<div class="step" id="s7">
+  <div class="section-badge">Treball en grup</div>
+  <div class="step-counter">Pregunta 8 de 17</div>
+  <div class="question">Durant el treball en grup, he sentit que es tenien en compte les meves idees</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr7">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh7">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(7,6)">Enrere</button><button type="button" class="btn-next" id="n7" disabled onclick="go(7,8)">Següent</button></div>
+</div>
+
+<div class="step" id="s8">
+  <div class="section-badge">Treball en grup</div>
+  <div class="step-counter">Pregunta 9 de 17</div>
+  <div class="question">He respectat les idees dels i les altres</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr8">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh8">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(8,7)">Enrere</button><button type="button" class="btn-next" id="n8" disabled onclick="go(8,9)">Següent</button></div>
+</div>
+
+<div class="step" id="s9">
+  <div class="section-badge">Treball en grup</div>
+  <div class="step-counter">Pregunta 10 de 17</div>
+  <div class="question">He acceptat les correccions</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr9">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh9">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(9,8)">Enrere</button><button type="button" class="btn-next" id="n9" disabled onclick="go(9,10)">Següent</button></div>
+</div>
+
+<div class="step" id="s10">
+  <div class="section-badge">Treball en grup</div>
+  <div class="step-counter">Pregunta 11 de 17</div>
+  <div class="question">He ajudat al grup</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr10">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh10">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(10,9)">Enrere</button><button type="button" class="btn-next" id="n10" disabled onclick="go(10,11)">Següent</button></div>
+</div>
+
+<div class="step" id="s11">
+  <div class="section-badge">Treball en grup</div>
+  <div class="step-counter">Pregunta 12 de 17</div>
+  <div class="question">Hem treballat en equip</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr11">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh11">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(11,10)">Enrere</button><button type="button" class="btn-next" id="n11" disabled onclick="go(11,12)">Següent</button></div>
+</div>
+
+<div class="step" id="s12">
+  <div class="section-badge">El servei</div>
+  <div class="step-counter">Pregunta 13 de 17</div>
+  <div class="question">Durant el servei, com m'he sentit?</div>
+  <div class="emoji-wrap"><div class="emoji-row" id="em12">
+    <button type="button" class="emoji-btn" data-v="Molt bé" onclick="pickEmoji('em12',this,12)"><span class="emoji-icon">😄</span><span class="emoji-lbl">Molt bé</span></button>
+    <button type="button" class="emoji-btn" data-v="Bé" onclick="pickEmoji('em12',this,12)"><span class="emoji-icon">🙂</span><span class="emoji-lbl">Bé</span></button>
+    <button type="button" class="emoji-btn" data-v="Regular" onclick="pickEmoji('em12',this,12)"><span class="emoji-icon">😐</span><span class="emoji-lbl">Regular</span></button>
+    <button type="button" class="emoji-btn" data-v="Nerviós/a" onclick="pickEmoji('em12',this,12)"><span class="emoji-icon">😰</span><span class="emoji-lbl">Nerviós/a</span></button>
+    <button type="button" class="emoji-btn" data-v="Malament" onclick="pickEmoji('em12',this,12)"><span class="emoji-icon">😟</span><span class="emoji-lbl">Malament</span></button>
+  </div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(12,11)">Enrere</button><button type="button" class="btn-next" id="n12" disabled onclick="go(12,13)">Següent</button></div>
+</div>
+
+<div class="step" id="s13">
+  <div class="section-badge">El servei</div>
+  <div class="step-counter">Pregunta 14 de 17</div>
+  <div class="question">Com creus que s'han sentit els infants?</div>
+  <div class="emoji-wrap"><div class="emoji-row" id="em13">
+    <button type="button" class="emoji-btn" data-v="Molt contents" onclick="pickEmoji('em13',this,13)"><span class="emoji-icon">😄</span><span class="emoji-lbl">Molt contents</span></button>
+    <button type="button" class="emoji-btn" data-v="Contents" onclick="pickEmoji('em13',this,13)"><span class="emoji-icon">🙂</span><span class="emoji-lbl">Contents</span></button>
+    <button type="button" class="emoji-btn" data-v="Regular" onclick="pickEmoji('em13',this,13)"><span class="emoji-icon">😐</span><span class="emoji-lbl">Regular</span></button>
+    <button type="button" class="emoji-btn" data-v="Avorrits" onclick="pickEmoji('em13',this,13)"><span class="emoji-icon">😑</span><span class="emoji-lbl">Avorrits</span></button>
+    <button type="button" class="emoji-btn" data-v="Confosos" onclick="pickEmoji('em13',this,13)"><span class="emoji-icon">😕</span><span class="emoji-lbl">Confosos</span></button>
+  </div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(13,12)">Enrere</button><button type="button" class="btn-next" id="n13" disabled onclick="go(13,14)">Següent</button></div>
+</div>
+
+<div class="step" id="s14">
+  <div class="section-badge">Reflexió</div>
+  <div class="step-counter">Pregunta 15 de 17</div>
+  <div class="question">Que milloraries?</div>
+  <textarea class="textarea" id="t14" placeholder="Escriu aquí els teus suggeriments..." oninput="document.getElementById('n14').disabled=false"></textarea>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(14,13)">Enrere</button><button type="button" class="btn-next" id="n14" onclick="go(14,15)">Següent</button></div>
+</div>
+
+<div class="step" id="s15">
+  <div class="section-badge">Reflexió</div>
+  <div class="step-counter">Pregunta 16 de 17</div>
+  <div class="question">Hi ha alguna cosa més que vulguis afegir sobre el servei?</div>
+  <textarea class="textarea" id="t15" placeholder="Qualsevol comentari addicional..." oninput="document.getElementById('n15').disabled=false"></textarea>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(15,14)">Enrere</button><button type="button" class="btn-next" id="n15" onclick="go(15,16)">Següent</button></div>
+</div>
+
+<div class="step" id="s16">
+  <div class="section-badge">Valoració global</div>
+  <div class="step-counter">Pregunta 17 de 17</div>
+  <div class="question">Valoració global del projecte</div>
+  <div class="stars-wrap"><div class="stars-row" id="sr16">
+    <button type="button" class="star-btn" data-v="1">★</button>
+    <button type="button" class="star-btn" data-v="2">★</button>
+    <button type="button" class="star-btn" data-v="3">★</button>
+    <button type="button" class="star-btn" data-v="4">★</button>
+    <button type="button" class="star-btn" data-v="5">★</button>
+  </div><div class="star-hint" id="sh16">Selecciona una valoració</div></div>
+  <div class="nav"><button type="button" class="btn-back" onclick="go(16,15)">Enrere</button><button type="button" class="btn-next" id="n16" disabled onclick="showSum()">Veure resum</button></div>
+</div>
+
+<div class="summary" id="summary">
+  <div class="metrics" id="metrics"></div>
+  <div id="sum-body"></div>
+  <button type="button" class="send-btn" onclick="sendSum()">Analitza els resultats amb Claude ↗</button>
+  <p class="tip">Claude farà un anàlisi detallat i recomanacions basades en les teves respostes.</p>
+</div>
+</div>
+
+<script>
+const ans = {};
+const TOTAL = 17;
+const hints = ['','Molt poc','Poc','Regular','Bé','Excel·lent'];
+const starQs = [0,1,2,3,4,5,6,7,8,9,10,11,16];
+const qlabels = [
+  'Participació dinàmiques igualtat','Comprensió conte tradicional','Conec les parts del conte',
+  'Idees canvis al conte','Idees per refer personatges','Responsabilitat i creació història',
+  'Creació artística pròpia','Idees tingudes en compte','Respecte idees dels altres',
+  'Acceptació correccions','Ajuda al grup','Treball en equip',
+  'Com m\'he sentit al servei','Com s\'han sentit els infants',
+  'Què milloraries','Comentaris sobre el servei','Valoració global'
+];
+const sections = [
+  {label:'Aprenentatge',qs:[0,1,2]},
+  {label:'Creació',qs:[3,4,5,6]},
+  {label:'Treball en grup',qs:[7,8,9,10,11]},
+  {label:'El servei',qs:[12,13]},
+  {label:'Reflexió',qs:[14,15]},
+  {label:'Valoració global',qs:[16]}
+];
+
+function updProg(step){
+  document.getElementById('prog').style.width=Math.round((step/TOTAL)*100)+'%';
+}
+
+function initStars(rowId, idx){
+  const row = document.getElementById(rowId);
+  const hint = document.getElementById('sh'+idx);
+  row.querySelectorAll('.star-btn').forEach(btn=>{
+    btn.addEventListener('mouseenter',()=>{
+      const v=+btn.dataset.v;
+      row.querySelectorAll('.star-btn').forEach(b=>b.classList.toggle('lit',+b.dataset.v<=v));
+      hint.textContent=hints[v];
+    });
+    btn.addEventListener('mouseleave',()=>{
+      const sel=ans['q'+idx];
+      row.querySelectorAll('.star-btn').forEach(b=>b.classList.toggle('lit',!!sel&&+b.dataset.v<=sel));
+      hint.textContent=sel?hints[sel]:'Selecciona una valoració';
+    });
+    btn.addEventListener('click',()=>{
+      ans['q'+idx]=+btn.dataset.v;
+      row.querySelectorAll('.star-btn').forEach(b=>b.classList.toggle('lit',+b.dataset.v<=ans['q'+idx]));
+      hint.textContent=hints[ans['q'+idx]];
+      document.getElementById('n'+idx).disabled=false;
+    });
+  });
+}
+
+starQs.forEach(i=>initStars('sr'+i, i));
+
+function pickEmoji(gid,btn,idx){
+  document.getElementById(gid).querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  ans['q'+idx]=btn.dataset.v;
+  document.getElementById('n'+idx).disabled=false;
+}
+
+function go(from,to){
+  if(from===14) ans['q14']=document.getElementById('t14').value.trim()||'(sense resposta)';
+  if(from===15) ans['q15']=document.getElementById('t15').value.trim()||'(sense resposta)';
+  document.getElementById('s'+from).classList.remove('active');
+  document.getElementById('s'+to).classList.add('active');
+  updProg(to);
+}
+
+function starsHtml(v){
+  return '★'.repeat(v)+'☆'.repeat(5-v);
+}
+
+function showSum(){
+  ans['q16']=ans['q16']||0;
+  document.getElementById('s16').classList.remove('active');
+  document.getElementById('summary').style.display='block';
+  updProg(17);
+
+  const numQs=[0,1,2,3,4,5,6,7,8,9,10,11,16];
+  const allNums=numQs.map(i=>ans['q'+i]).filter(Number.isFinite);
+  const overall=allNums.length?allNums.reduce((a,b)=>a+b)/allNums.length:0;
+  const grupNums=[7,8,9,10,11].map(i=>ans['q'+i]).filter(Number.isFinite);
+  const grupAvg=grupNums.length?grupNums.reduce((a,b)=>a+b)/grupNums.length:0;
+  const aprenNums=[0,1,2].map(i=>ans['q'+i]).filter(Number.isFinite);
+  const aprenAvg=aprenNums.length?aprenNums.reduce((a,b)=>a+b)/aprenNums.length:0;
+
+  document.getElementById('metrics').innerHTML=`
+    <div class="metric"><div class="metric-val">${overall.toFixed(1)}/5</div><div class="metric-lbl">Mitjana global</div></div>
+    <div class="metric"><div class="metric-val">${aprenAvg.toFixed(1)}/5</div><div class="metric-lbl">Aprenentatge</div></div>
+    <div class="metric"><div class="metric-val">${grupAvg.toFixed(1)}/5</div><div class="metric-lbl">Treball en grup</div></div>
+  `;
+
+  let html='';
+  sections.forEach(sec=>{
+    html+=`<div class="sum-section"><div class="sum-sec-hdr">${sec.label}</div>`;
+    sec.qs.forEach(i=>{
+      const v=ans['q'+i];
+      if(typeof v==='number'){
+        html+=`<div class="sum-row"><div class="sum-q">${qlabels[i]}</div><div class="sum-stars">${starsHtml(v)}</div></div>`;
+      } else if(typeof v==='string'){
+        html+=`<div class="sum-row"><div class="sum-q">${qlabels[i]}</div><div class="sum-a">${v}</div></div>`;
+      }
+    });
+    html+='</div>';
+  });
+
+  const mil=ans['q14']||'(sense resposta)';
+  const com=ans['q15']||'(sense resposta)';
+  if(mil!=='(sense resposta)'||com!=='(sense resposta)'){
+    html+=`<div class="sum-section"><div class="sum-sec-hdr">Respostes obertes</div>`;
+    if(mil!=='(sense resposta)') html+=`<div class="sum-text-row"><strong style="font-size:12px;color:var(--color-text-secondary)">Millores:</strong><br>${mil}</div>`;
+    if(com!=='(sense resposta)') html+=`<div class="sum-text-row"><strong style="font-size:12px;color:var(--color-text-secondary)">Comentaris:</strong><br>${com}</div>`;
+    html+='</div>';
+  }
+
+  document.getElementById('sum-body').innerHTML=html;
+}
+
+function sendSum(){
+  const lines=[];
+  sections.forEach(sec=>{
+    lines.push(`\n[${sec.label}]`);
+    sec.qs.forEach(i=>{
+      const v=ans['q'+i];
+      if(v!==undefined) lines.push(`- ${qlabels[i]}: ${v}${typeof v==='number'?'/5':''}`);
+    });
+  });
+  sendPrompt(`He completat l'enquesta de satisfacció sobre el projecte de contes i igualtat de gènere. Aquí tens els resultats:\n${lines.join('\n')}\n\nPots fer-me un anàlisi detallat per seccions, destacar els punts forts i febles, i donar-me recomanacions de millora per al proper projecte?`);
+}
+
+updProg(0);
+</script>
